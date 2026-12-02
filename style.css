@@ -1,0 +1,1343 @@
+:root {
+  --night: #0b1430;
+  --night-2: #142456;
+  --sand: #c99a52;
+  --gold: #f0c45c;
+  --gold-deep: #a8741f;
+  --parchment: #f6e7c4;
+  --ink: #2a1a0b;
+  --red: #c8283a;
+  --red-deep: #7d1220;
+  --green: #1f7a4a;
+  --snow: #f4f8ff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--snow);
+  background:
+    radial-gradient(ellipse at 50% -10%, #2a4590 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #6b4a1e 0%, transparent 55%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-2) 60%, #3a2a14 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+#snow, #confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#snow { z-index: 0; }
+#confetti { z-index: 50; }
+
+header, main, footer, .garland { position: relative; z-index: 1; }
+
+/* ---------- Guirlande ---------- */
+.garland {
+  height: 26px;
+  background:
+    radial-gradient(circle at 12px 16px, var(--red) 5px, transparent 6px) 0 0 / 48px 26px,
+    radial-gradient(circle at 36px 16px, var(--gold) 5px, transparent 6px) 0 0 / 48px 26px,
+    radial-gradient(ellipse at 24px -6px, transparent 16px, var(--green) 17px, var(--green) 20px, transparent 21px) 0 0 / 48px 26px;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { filter: brightness(.8); } to { filter: brightness(1.35); } }
+
+/* ---------- En-tête ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 16px 8px;
+  text-align: center;
+  flex-wrap: wrap;
+}
+.emblem {
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(240,196,92,.55));
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-6px); } }
+
+.kicker {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  letter-spacing: .3em;
+  color: var(--gold);
+  font-size: .85rem;
+}
+h1 {
+  margin: 4px 0;
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  background: linear-gradient(180deg, #fff6d6 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 0 rgba(0,0,0,.15);
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.5));
+}
+.sub { margin: 0; opacity: .85; font-style: italic; }
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 18px;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(246,231,196,.97), rgba(226,200,150,.97));
+  color: var(--ink);
+  border: 2px solid var(--gold-deep);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 0 0 4px rgba(255,255,255,.25);
+  position: relative;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 14px;
+  right: 14px;
+  height: 14px;
+  border-radius: 10px 10px 4px 4px;
+  background:
+    radial-gradient(circle at 10px 14px, #fff 8px, transparent 9px) 0 0 / 26px 14px,
+    radial-gradient(circle at 23px 12px, #fff 7px, transparent 8px) 0 0 / 26px 14px;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,.15));
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row.small { margin-top: 12px; justify-content: space-between; font-size: .95rem; }
+
+.btn {
+  font: 700 1rem "Cinzel", serif;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--gold-deep);
+  background: linear-gradient(180deg, #fff3d2, #e6c886);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, filter .12s;
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-deep); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+.btn-primary {
+  background: linear-gradient(180deg, #e84256, var(--red) 60%, var(--red-deep));
+  color: #fff;
+  border-color: var(--red-deep);
+  box-shadow: 0 3px 0 var(--red-deep), 0 0 18px rgba(200,40,58,.45);
+  font-size: 1.1rem;
+}
+.btn-primary:active { box-shadow: 0 1px 0 var(--red-deep); }
+.btn-icon { padding: 10px 12px; }
+.btn-icon[aria-pressed="false"] { opacity: .5; }
+
+.toggle { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--red); }
+.counter { font-weight: 800; color: var(--red-deep); }
+
+.editor { margin-top: 14px; display: grid; gap: 10px; }
+.editor label { font-weight: 700; }
+.editor textarea {
+  width: 100%;
+  font: 1rem/1.5 "Nunito", sans-serif;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--gold-deep);
+  background: #fffaf0;
+  color: var(--ink);
+  resize: vertical;
+}
+
+/* ---------- Tableau ---------- */
+.board-wrap { position: relative; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.cell {
+  position: relative;
+  min-height: 92px;
+  padding: 14px 10px 10px;
+  border-radius: 12px;
+  border: 2px solid rgba(240,196,92,.55);
+  background:
+    linear-gradient(180deg, rgba(31,58,130,.85), rgba(14,28,70,.92));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease, opacity .3s;
+  overflow: hidden;
+}
+.cell::after {
+  /* petite neige sur le haut de la case */
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background:
+    radial-gradient(circle at 8px 0, #fff 7px, transparent 8px) 0 0 / 20px 8px;
+  opacity: .9;
+}
+.cell .ico { font-size: 1.5rem; line-height: 1; }
+.cell .name {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 1rem;
+  word-break: break-word;
+  color: var(--parchment);
+}
+
+.cell.active {
+  transform: scale(1.08);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #f6d27a, #c58a2b);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.6), 0 0 28px 6px rgba(240,196,92,.85);
+  z-index: 2;
+}
+.cell.active .name { color: var(--ink); }
+
+.cell.winner {
+  transform: scale(1.12);
+  border-color: #fff;
+  background: linear-gradient(180deg, #e84256, var(--red) 55%, var(--red-deep));
+  box-shadow: 0 0 0 3px var(--gold), 0 0 40px 10px rgba(240,196,92,.9);
+  animation: winpulse .9s ease-in-out infinite alternate;
+  z-index: 3;
+}
+.cell.winner .name { color: #fff; }
+@keyframes winpulse {
+  from { box-shadow: 0 0 0 3px var(--gold), 0 0 20px 4px rgba(240,196,92,.7); }
+  to   { box-shadow: 0 0 0 3px var(--gold), 0 0 46px 14px rgba(240,196,92,1); }
+}
+
+.cell.out {
+  opacity: .35;
+  filter: grayscale(.8);
+}
+.cell.out .name { text-decoration: line-through; }
+.cell .badge {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  font-size: .9rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 16px;
+  border: 2px dashed rgba(240,196,92,.5);
+  border-radius: var(--radius);
+  background: rgba(10,20,50,.5);
+}
+
+/* ---------- Historique ---------- */
+.history h2 {
+  margin: 0 0 8px;
+  font-family: "Cinzel", serif;
+  font-size: 1.2rem;
+}
+.history ol { margin: 0; padding-left: 24px; display: grid; gap: 4px; }
+.history li { font-weight: 800; }
+.history li span { font-weight: 400; opacity: .7; font-size: .9rem; }
+.muted { margin: 0; opacity: .7; }
+
+/* ---------- Dialogue gagnant ---------- */
+.winner-dialog {
+  border: 3px solid var(--gold);
+  border-radius: 18px;
+  padding: 40px 28px 24px;
+  max-width: min(92vw, 440px);
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff6dc, #ecd29a);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 60px rgba(240,196,92,.6);
+  overflow: visible;
+}
+.winner-dialog::backdrop { background: rgba(5,10,30,.7); backdrop-filter: blur(2px); }
+.winner-dialog[open] { animation: pop .45s cubic-bezier(.2,1.4,.4,1); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.ribbon {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #e84256, var(--red-deep));
+  color: #fff;
+  font: 700 1rem "Cinzel", serif;
+  padding: 6px 22px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,.35);
+}
+.dialog-emblem { width: 96px; height: 96px; object-fit: contain; }
+.dialog-kicker { margin: 8px 0 0; font-style: italic; }
+.winner-name {
+  margin: 6px 0;
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  color: var(--red-deep);
+  word-break: break-word;
+}
+.dialog-sub { margin: 0 0 18px; }
+
+footer {
+  text-align: center;
+  padding: 24px 16px 32px;
+  opacity: .7;
+  font-size: .9rem;
+}
+
+@media (max-width: 560px) {
+  .board { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+  .cell { min-height: 76px; }
+  .cell .name { font-size: .88rem; }
+  .emblem { width: 72px; height: 72px; }
+  .btn { font-size: .9rem; padding: 9px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem, .garland, .cell.winner { animation: none; }
+}
+
+/* ---------- Onglets ---------- */
+.hero { padding-bottom: 0; gap: 18px; }
+.tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 16px 0;
+}
+.tab {
+  font: 700 1.05rem "Cinzel", serif;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid rgba(240,196,92,.5);
+  background: rgba(10,20,60,.6);
+  color: var(--parchment);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.tab:hover { background: rgba(30,50,120,.8); }
+.tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #fff3d2, #e6c886);
+  color: var(--ink);
+  border-color: var(--gold-deep);
+}
+.tab:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* ---------- Barre de tirage ---------- */
+.draw-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.btn-big { font-size: 1.3rem; padding: 14px 32px; border-radius: 14px; }
+.btn-primary.test {
+  background: linear-gradient(180deg, #4f8a6a, var(--green) 60%, #0f4a2b);
+  border-color: #0f4a2b;
+  box-shadow: 0 3px 0 #0f4a2b, 0 0 18px rgba(31,122,74,.45);
+}
+.btn-danger { color: var(--red-deep); }
+#gearBtn { font-size: 1.3rem; padding: 10px 14px; }
+
+.cell .badge {
+  top: 10px;
+  right: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 800 .72rem "Nunito", sans-serif;
+}
+
+/* ---------- Calendrier ---------- */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.day {
+  position: relative;
+  min-height: 92px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px dashed rgba(240,196,92,.45);
+  background: rgba(14,28,70,.75);
+  color: var(--parchment);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  font: inherit;
+  transition: transform .12s, background .12s;
+}
+.day:hover { transform: translateY(-2px); background: rgba(31,58,130,.85); }
+.day:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.day-num { font: 900 1.6rem "Cinzel", serif; color: var(--gold); line-height: 1; }
+.day-name { font: 700 .95rem "Cinzel", serif; word-break: break-word; }
+.day.filled {
+  border-style: solid;
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #e84256, var(--red) 60%, var(--red-deep));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+}
+.day.today { box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(240,196,92,.8); }
+.day.editing { transform: none; }
+.day-select {
+  width: 100%;
+  font: 600 .95rem "Nunito", sans-serif;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 2px solid var(--gold-deep);
+  background: #fffaf0;
+  color: var(--ink);
+}
+
+/* ---------- Réglages ---------- */
+.settings {
+  width: min(92vw, 460px);
+  border: 3px solid var(--gold);
+  border-radius: 18px;
+  padding: 18px 20px 20px;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff6dc, #ecd29a);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.settings::backdrop { background: rgba(5,10,30,.7); }
+.settings[open] { display: grid; gap: 12px; }
+.settings-head { display: flex; justify-content: space-between; align-items: center; margin: 0; }
+.settings-head h2 { margin: 0; font: 700 1.3rem "Cinzel", serif; }
+.settings-label { font-weight: 800; }
+.settings textarea {
+  width: 100%;
+  font: 1rem/1.5 "Nunito", sans-serif;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--gold-deep);
+  background: #fffaf0;
+  color: var(--ink);
+  resize: vertical;
+}
+.settings-opts { display: grid; gap: 8px; padding-top: 6px; border-top: 1px dashed rgba(168,116,31,.5); }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.dialog-day {
+  margin: 4px 0 0;
+  font: 900 1.1rem "Cinzel", serif;
+  color: var(--gold-deep);
+  letter-spacing: .08em;
+}
+.dialog-test { margin: 0 0 16px; font-weight: 800; color: var(--green); }
+.winner-name { margin-bottom: 18px; }
+
+/* =====================================================================
+   Tout sur un seul écran : la page occupe exactement la fenêtre,
+   la grille et le calendrier s'adaptent à la place restante.
+   ===================================================================== */
+html, body { height: 100%; }
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.garland, .hero, .tabs { flex: none; }
+.hero { padding: 8px 16px 0; gap: 16px; flex-wrap: nowrap; }
+.emblem { width: 84px; height: 84px; }
+h1 { font-size: clamp(1.4rem, 4vw, 2.6rem); margin: 0; }
+.sub { font-size: .95rem; }
+.tabs { padding-top: 10px; }
+
+main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1400px;
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+}
+#view-draw, #view-cal {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.draw-bar { flex: none; margin-bottom: 12px; }
+.btn-big { padding: 10px 28px; }
+
+.board, .calendar {
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  align-content: stretch;
+}
+.cell, .day { min-height: 0; }
+.cell { padding: 8px 6px 6px; gap: 4px; }
+.cell .ico { font-size: var(--ico, 1.5rem); }
+.cell .name { font-size: var(--fs, 1rem); line-height: 1.15; }
+.board.tiny .cell .ico { display: none; }
+.cell.active { transform: scale(1.05); }
+.cell.winner { transform: scale(1.07); }
+.day { padding: 8px 10px; }
+.day-num { font-size: var(--num, 1.6rem); }
+.day-name { font-size: var(--fs, .95rem); line-height: 1.15; }
+
+@media (max-height: 720px) {
+  .garland { height: 18px; background-size: 36px 18px; }
+  .emblem { width: 60px; height: 60px; }
+  .sub { font-size: .85rem; }
+  .tabs { padding-top: 6px; }
+  .tab { padding: 7px 18px; font-size: .95rem; }
+  main { padding: 8px 12px 10px; }
+  .draw-bar { margin-bottom: 8px; }
+  .btn-big { font-size: 1.1rem; padding: 8px 22px; }
+  .board, .calendar { gap: 7px; }
+}
+@media (max-width: 560px) {
+  .hero { gap: 10px; }
+  .emblem { width: 52px; height: 52px; }
+  .sub { font-size: .75rem; }
+  .board, .calendar { gap: 6px; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 1.35rem; }
+  .btn-big { font-size: 1rem; padding: 8px 18px; white-space: nowrap; }
+  .tab { padding: 7px 16px; font-size: .9rem; }
+  .cell { padding: 7px 3px 4px; }
+  .cell .name { font-family: "Nunito", sans-serif; font-weight: 800; word-break: normal; overflow-wrap: anywhere; letter-spacing: -.01em; }
+}
+
+/* Le badge du jour (J1, J2…) reste toujours bien visible, même sur une case grisée */
+.cell.out {
+  opacity: 1;
+  filter: none;
+  background: linear-gradient(180deg, rgba(31,58,130,.4), rgba(14,28,70,.55));
+  border-color: rgba(240,196,92,.3);
+}
+.cell.out .ico, .cell.out .name { opacity: .35; filter: grayscale(.8); }
+.cell .badge {
+  z-index: 2;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  background: linear-gradient(180deg, #fff3c4, var(--gold));
+  color: var(--red-deep);
+  font: 900 .8rem "Nunito", sans-serif;
+  box-shadow: 0 1px 4px rgba(0,0,0,.5);
+  opacity: 1;
+}
+/* Pseudos sur une seule ligne : la police rétrécit si le nom est trop long */
+.cell .name { white-space: nowrap; max-width: 100%; overflow: hidden; word-break: normal; overflow-wrap: normal; }
+
+/* Bouton de tirage sous la grille, roue crantée à droite du titre */
+.draw-bar { margin: 12px 0 0; }
+.hero #gearBtn { flex: none; align-self: center; }
+@media (max-height: 720px) { .draw-bar { margin: 8px 0 0; } }
+@media (max-width: 560px) { .hero #gearBtn { font-size: 1rem; padding: 7px 9px; } }
+
+/* Roue crantée à côté du bouton de tirage, même hauteur */
+.draw-bar { align-items: stretch; }
+.draw-bar .btn-gear { padding-left: 18px; padding-right: 18px; line-height: 1; }
+@media (max-width: 560px) { .draw-bar .btn-gear { padding-left: 12px; padding-right: 12px; } }
+
+/* Bouton réglages sobre : carré, même hauteur que le bouton de tirage */
+.draw-bar .btn-gear {
+  flex: none;
+  aspect-ratio: 1;
+  height: auto;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 2px solid rgba(240,196,92,.5);
+  background: rgba(10,20,60,.6);
+  color: var(--gold);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.draw-bar .btn-gear:hover { background: rgba(30,50,120,.8); border-color: var(--gold); }
+.draw-bar .btn-gear:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.draw-bar .btn-gear:disabled { opacity: .5; cursor: not-allowed; }
+.draw-bar .btn-gear svg { width: 50%; height: 50%; }
+.draw-bar { --bar-h: 54px; align-items: center; }
+.draw-bar .btn-big { height: var(--bar-h); padding-top: 0; padding-bottom: 0; }
+.draw-bar .btn-gear { width: var(--bar-h); height: var(--bar-h); aspect-ratio: auto; }
+@media (max-height: 720px) { .draw-bar { --bar-h: 44px; } }
+@media (max-width: 560px) { .draw-bar { --bar-h: 42px; } }
+.draw-bar .btn-gear svg { width: calc(var(--bar-h) * .5); height: calc(var(--bar-h) * .5); }
+.draw-bar .btn-gear { box-shadow: 0 3px 0 rgba(168,116,31,.7); }
+.draw-bar .btn-gear:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(168,116,31,.7); }
+.draw-bar .btn-gear { border-color: rgba(240,196,92,.85); background: rgba(20,36,90,.85); }
+
+/* Icône cadeau dorée dans le bouton de tirage, roue bien centrée */
+.draw-bar .btn-big { display: inline-flex; align-items: center; gap: 10px; }
+.draw-bar .btn-big .gift {
+  display: block;
+  flex: none;
+  width: calc(var(--bar-h) * .46);
+  height: calc(var(--bar-h) * .46);
+  color: var(--gold);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.45));
+}
+.draw-bar .btn-gear svg { display: block; margin: auto; }
+.draw-bar #gearBtn { padding: 0; }
+
+/* Le cadeau doré du bouton scintille doucement */
+.draw-bar .btn-big .gift { animation: giftTwinkle 1.8s ease-in-out infinite; }
+.draw-bar .btn-big:disabled .gift { animation: none; }
+@keyframes giftTwinkle {
+  0%, 100% { filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 6px rgba(255,226,122,.95)) brightness(1.35); transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) { .draw-bar .btn-big .gift { animation: none; } }
+
+/* ---------- Guirlande clignotante ----------
+   Le fil vert reste fixe ; deux séries d'ampoules (rouges / dorées / bleues)
+   s'allument et s'éteignent en alternance. */
+.garland {
+  position: relative;
+  height: 26px;
+  animation: none;
+  background:
+    radial-gradient(ellipse at 24px -6px, transparent 16px, var(--green) 17px, var(--green) 20px, transparent 21px) 0 0 / 48px 26px;
+}
+.garland::before, .garland::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.garland::before {
+  background:
+    radial-gradient(circle at 12px 16px, #ff4d5e 4px, rgba(255,77,94,.45) 6px, transparent 9px) 0 0 / 96px 26px,
+    radial-gradient(circle at 60px 16px, #5fb4ff 4px, rgba(95,180,255,.45) 6px, transparent 9px) 0 0 / 96px 26px;
+  animation: bulbs 1.6s steps(1, end) infinite;
+}
+.garland::after {
+  background:
+    radial-gradient(circle at 36px 16px, #ffd75e 4px, rgba(255,215,94,.45) 6px, transparent 9px) 0 0 / 96px 26px,
+    radial-gradient(circle at 84px 16px, #7dff9b 4px, rgba(125,255,155,.4) 6px, transparent 9px) 0 0 / 96px 26px;
+  animation: bulbs 1.6s steps(1, end) infinite;
+  animation-delay: -.8s;
+}
+@keyframes bulbs {
+  0%   { opacity: 1; filter: brightness(1.25); }
+  50%  { opacity: .25; filter: brightness(.7); }
+}
+@media (max-height: 720px) {
+  .garland { height: 26px; transform: scale(.75); transform-origin: top center; margin-bottom: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garland::before, .garland::after { animation: none; }
+}
+
+/* Chaque ampoule a son propre rythme (générées en JS) */
+.garland { overflow: hidden; }
+.garland::before, .garland::after { content: none; }
+.bulb {
+  position: absolute;
+  top: 11px;
+  width: 9px;
+  height: 11px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 6px 2px var(--c);
+  animation: bulbBlink var(--d, 1.6s) ease-in-out var(--delay, 0s) infinite;
+}
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px; left: 2px;
+  width: 5px; height: 4px;
+  border-radius: 1px;
+  background: #2b4a2f;
+}
+@keyframes bulbBlink {
+  0%, 100% { opacity: 1; filter: brightness(1.2); }
+  45%, 60% { opacity: .2; filter: brightness(.6); box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
+
+/* ---------- Récompenses du calendrier ---------- */
+.day { overflow: hidden; gap: 2px; }
+.rewards {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 2px 4px;
+}
+.reward { position: relative; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.reward img {
+  width: var(--rw, 32px);
+  height: var(--rw, 32px);
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.5));
+}
+.reward.unknown img { opacity: .9; }
+.reward .qty {
+  margin-top: -4px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  color: var(--gold);
+  font: 800 max(9px, calc(var(--rw, 32px) * .3)) "Nunito", sans-serif;
+}
+.reward-note {
+  flex-basis: 100%;
+  text-align: center;
+  font: 700 max(9px, calc(var(--rw, 32px) * .28)) "Nunito", sans-serif;
+  color: var(--parchment);
+  opacity: .8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.surprise {
+  font: 900 calc(var(--rw, 32px) * .55) "Cinzel Decorative", serif;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(240,196,92,.8);
+  transform: rotate(-8deg);
+}
+.day-num { flex: none; }
+.day-name {
+  flex: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.day.filled .day-name {
+  margin: 0 -10px -8px;
+  padding: 3px 6px;
+  background: rgba(0,0,0,.25);
+}
+.day.filled { background: linear-gradient(180deg, rgba(232,66,86,.9), rgba(125,18,32,.95)); }
+.day.filled .reward-note { color: #fff; }
+
+.dialog-rewards .rewards { --rw: 44px; gap: 6px 10px; margin: -6px 0 18px; }
+.dialog-rewards .reward-note { color: var(--ink); }
+.dialog-rewards .surprise { color: var(--red-deep); text-shadow: none; }
+.day { padding: 6px 8px; }
+.day-num { position: absolute; top: 6px; left: 9px; z-index: 1; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.rewards { padding: 0 4px 0 calc(var(--num, 24px) * .9); }
+.day.filled .day-name { margin: 0 -8px -6px; }
+
+/* =====================================================================
+   Cases du calendrier : chiffre en haut au centre, icônes au milieu,
+   texte en bas au centre.
+   ===================================================================== */
+.day {
+  padding: 0 6px 6px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  text-align: center;
+  border: 2px solid rgba(240,196,92,.35);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(60,90,180,.45), transparent 70%),
+    linear-gradient(180deg, rgba(25,45,110,.9), rgba(10,20,60,.95));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), 0 6px 14px rgba(0,0,0,.35);
+}
+.day:hover { transform: translateY(-2px); border-color: rgba(240,196,92,.7); }
+.day-num {
+  position: static;
+  flex: none;
+  min-width: calc(var(--num, 24px) * 1.9);
+  padding: 2px 10px 3px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, #fff3c4, var(--gold) 60%, var(--gold-deep));
+  color: var(--red-deep);
+  font-size: calc(var(--num, 24px) * .8);
+  line-height: 1.1;
+  text-shadow: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+.rewards {
+  flex: 1;
+  width: 100%;
+  padding: 4px 2px;
+  align-content: center;
+}
+.reward-note {
+  flex: none;
+  max-width: 100%;
+  margin-top: 2px;
+  font: italic 700 max(10px, calc(var(--rw, 32px) * .27)) "Nunito", sans-serif;
+  color: var(--parchment);
+  opacity: .85;
+}
+.day-name {
+  flex: none;
+  width: calc(100% + 12px);
+  margin: 4px -6px -6px;
+  padding: 4px 6px;
+  font-size: var(--fs, .95rem);
+}
+.day-select { margin-top: 4px; }
+
+.day.filled {
+  border-color: var(--gold);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,120,130,.35), transparent 70%),
+    linear-gradient(180deg, #c8283a, #7d1220);
+}
+.day.filled .day-name {
+  margin: 4px -6px -6px;
+  background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.4));
+  color: #fff;
+  border-top: 1px solid rgba(240,196,92,.6);
+}
+.day.today { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(240,196,92,.7); }
+
+.dialog-rewards { display: grid; justify-items: center; gap: 2px; margin: -6px 0 18px; }
+.dialog-rewards .rewards { margin: 0; }
+.day .rewards { display: grid; justify-content: center; align-content: center; justify-items: center; gap: 2px 6px; }
+.dialog-rewards .rewards { display: flex; }
+
+/* =====================================================================
+   Jour 25 : case « Surprise » funky
+   ===================================================================== */
+.day.surprise-day {
+  position: relative;
+  border: 0;
+  padding: 3px;
+  background: conic-gradient(from var(--sp-angle, 0deg), #ff4d5e, #ffd75e, #7dff9b, #5fb4ff, #c77dff, #ff4d5e);
+  animation: spBorder 3s linear infinite, spGlow 1.6s ease-in-out infinite alternate;
+  isolation: isolate;
+}
+@property --sp-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spBorder { to { --sp-angle: 360deg; } }
+@keyframes spGlow {
+  from { box-shadow: 0 0 10px rgba(255,215,94,.5), 0 0 0 rgba(199,125,255,0); }
+  to   { box-shadow: 0 0 24px rgba(255,215,94,.9), 0 0 40px rgba(199,125,255,.6); }
+}
+.day.surprise-day::before {
+  /* fond intérieur sombre, laisse voir la bordure arc-en-ciel */
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 50% 55%, #3b1d6e 0%, #160b3a 60%, #0a0626 100%);
+  z-index: -1;
+}
+.day.surprise-day > * { position: relative; }
+.day.surprise-day .day-num {
+  background: linear-gradient(90deg, #ff4d5e, #ffd75e, #7dff9b, #5fb4ff, #c77dff);
+  background-size: 300% 100%;
+  animation: spSlide 2.5s linear infinite;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+@keyframes spSlide { to { background-position: 300% 0; } }
+.day.surprise-day:hover { transform: translateY(-2px) scale(1.02); }
+
+.surprise {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  transform: none;
+  text-shadow: none;
+}
+.sp-rays {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 220%; aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,215,94,.22) 0 10deg, transparent 10deg 20deg);
+  mask: radial-gradient(circle, #000 15%, transparent 60%);
+  -webkit-mask: radial-gradient(circle, #000 15%, transparent 60%);
+  animation: spSpin 8s linear infinite;
+}
+@keyframes spSpin { to { rotate: 360deg; } }
+.sp-gift {
+  grid-area: 1 / 1;
+  font-size: calc(var(--rw, 40px) * 1.05);
+  line-height: 1;
+  margin-top: -18%;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.5));
+  animation: spJump 1.2s cubic-bezier(.3,1.6,.5,1) infinite;
+}
+@keyframes spJump {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  20% { transform: translateY(2px) scale(1.12, .88); }
+  45% { transform: translateY(-22%) rotate(-10deg) scale(.95, 1.08); }
+  65% { transform: translateY(-8%) rotate(8deg); }
+  80% { transform: translateY(0) rotate(-3deg) scale(1.05, .95); }
+}
+.sp-word {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin-bottom: 6%;
+  display: flex;
+  font: 900 calc(var(--rw, 40px) * .42) "Cinzel Decorative", serif;
+  white-space: nowrap;
+}
+.sp-word span {
+  display: inline-block;
+  color: hsl(calc(var(--i) * 36), 95%, 66%);
+  text-shadow: 0 2px 0 rgba(0,0,0,.55), 0 0 10px currentColor;
+  animation: spWave 1.4s ease-in-out infinite, spHue 3s linear infinite;
+  animation-delay: calc(var(--i) * -.12s), calc(var(--i) * -.3s);
+}
+@keyframes spWave {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-35%) rotate(-8deg); }
+}
+@keyframes spHue { to { filter: hue-rotate(360deg); } }
+.sp-spark {
+  position: absolute;
+  color: #fff;
+  font-size: calc(var(--rw, 40px) * .3);
+  text-shadow: 0 0 6px #ffd75e, 0 0 12px #c77dff;
+  pointer-events: none;
+  animation: spTwinkle var(--d, 1.5s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes spTwinkle {
+  0%, 100% { opacity: 0; transform: scale(.3) rotate(0); }
+  50% { opacity: 1; transform: scale(1.2) rotate(90deg); }
+}
+.day.surprise-day .day-name { z-index: 1; }
+
+/* Dans la fenêtre du gagnant */
+.dialog-rewards .surprise { width: 220px; height: 120px; border-radius: 14px; background: radial-gradient(ellipse, #3b1d6e, #160b3a); --rw: 56px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .day.surprise-day, .day.surprise-day .day-num, .sp-rays, .sp-gift, .sp-word span, .sp-spark { animation: none; }
+  .sp-spark { opacity: .8; }
+}
+/* mise en page de la surprise : cadeau au-dessus, mot en dessous */
+.day.surprise-day .rewards { display: block; padding: 0; }
+.surprise { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; }
+.sp-gift { margin-top: 0; font-size: min(calc(var(--rw, 40px) * 1.1), 42px); position: relative; z-index: 1; }
+.sp-word { align-self: center; margin: 0; position: relative; z-index: 1; font-size: min(calc(var(--rw, 40px) * .42), 18px); }
+.dialog-rewards .sp-gift { font-size: 46px; }
+.dialog-rewards .sp-word { font-size: 22px; }
+
+/* ---- 25 : l'animation occupe toute la case, texte lisible ---- */
+.day.surprise-day { container-type: size; padding: 0; }
+.day.surprise-day .rewards {
+  position: absolute;
+  inset: 3px;
+  border-radius: 9px;
+  overflow: hidden;
+  padding: 0;
+  z-index: 0;
+}
+.day.surprise-day .day-num { position: relative; z-index: 2; }
+.day.surprise-day .day-name { position: absolute; left: 3px; right: 3px; bottom: 3px; width: auto; margin: 0; z-index: 2; border-radius: 0 0 9px 9px; }
+.day.surprise-day .surprise {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqh;
+  padding-top: 14cqh;
+}
+.day.surprise-day .sp-rays { width: 160cqw; }
+.day.surprise-day .sp-gift { font-size: 40cqh; }
+.day.surprise-day .sp-word { font-size: min(17cqh, 12.5cqw); }
+.sp-word { font-family: "Cinzel Decorative", serif; font-weight: 900; letter-spacing: .02em; }
+.sp-word span {
+  color: #fff;
+  text-shadow:
+    0 0 0 #000,
+    2px 2px 0 #1a0b3a, -2px 2px 0 #1a0b3a, 2px -2px 0 #1a0b3a, -2px -2px 0 #1a0b3a,
+    0 3px 0 #1a0b3a,
+    0 0 12px hsl(calc(var(--i) * 36), 100%, 60%),
+    0 0 22px hsl(calc(var(--i) * 36), 100%, 55%);
+  animation: spWave 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.12s);
+}
+.day.surprise-day .sp-spark { font-size: 9cqh; }
+.dialog-rewards .sp-word span { font-size: 22px; }
+.day.surprise-day .surprise { padding-top: 24cqh; gap: 3cqh; }
+.day.surprise-day .sp-gift { font-size: 34cqh; }
+.day.surprise-day .sp-gift { animation-name: spJumpSmall; }
+@keyframes spJumpSmall {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  20% { transform: translateY(2px) scale(1.12, .88); }
+  45% { transform: translateY(-8%) rotate(-10deg) scale(.95, 1.08); }
+  65% { transform: translateY(-3%) rotate(8deg); }
+  80% { transform: translateY(0) rotate(-3deg) scale(1.05, .95); }
+}
+.day.surprise-day .sp-word { font-size: min(19cqh, 13.5cqw); }
+/* 25 : sans cadeau, le mot « SURPRISE ! » centré et plus grand */
+.day.surprise-day .surprise { padding-top: 16cqh; }
+.day.surprise-day .sp-word { font-size: min(24cqh, 14.5cqw); }
+.dialog-rewards .sp-word span { font-size: 28px; }
+
+/* =====================================================================
+   Jour déjà tiré : case grisée + nom du gagnant en travers
+   ===================================================================== */
+.day.filled,
+.day.surprise-day.filled {
+  border: 2px solid rgba(200,200,215,.35);
+  background: linear-gradient(180deg, rgba(70,74,92,.92), rgba(38,40,54,.95));
+  animation: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 4px 10px rgba(0,0,0,.35);
+}
+.day.surprise-day.filled::before { background: linear-gradient(180deg, rgba(70,74,92,.95), rgba(38,40,54,.98)); }
+.day.filled .day-num { filter: grayscale(.6) brightness(.85); }
+.day.filled .rewards,
+.day.filled .reward-note { filter: grayscale(.85); opacity: .4; }
+.day.filled .sp-rays, .day.filled .sp-spark { display: none; }
+.day.filled .sp-word span { animation: none; }
+
+.day.filled .day-name {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 135%;
+  margin: 0;
+  padding: .35em .5em;
+  translate: -50% -50%;
+  rotate: -16deg;
+  z-index: 3;
+  border: 0;
+  background: linear-gradient(180deg, #e84256, var(--red) 55%, var(--red-deep));
+  box-shadow: 0 0 0 2px var(--gold), 0 6px 14px rgba(0,0,0,.55);
+  color: #fff;
+  font: 900 clamp(13px, calc(var(--fs, 16px) * 1.25), 24px) "Cinzel", serif;
+  letter-spacing: .04em;
+  text-shadow: 0 2px 0 rgba(0,0,0,.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 0;
+}
+.day.filled:hover .day-name { filter: brightness(1.1); }
+/* pendant le choix du gagnant, la liste reste en bas de la case */
+.day.editing .rewards, .day.editing .reward-note { filter: none; opacity: 1; }
+/* objets du jour tiré : visibles derrière le bandeau */
+.day.filled .rewards,
+.day.filled .reward-note { filter: grayscale(.55) brightness(.9); opacity: .75; }
+.day.filled .day-name {
+  top: 60%;
+  padding: .18em .5em;
+  background: linear-gradient(180deg, rgba(232,66,86,.82), rgba(200,40,58,.82) 55%, rgba(125,18,32,.82));
+  box-shadow: 0 0 0 1.5px rgba(240,196,92,.9), 0 4px 10px rgba(0,0,0,.45);
+}
+.day.filled .day-name {
+  top: 66%;
+  rotate: -11deg;
+  width: 125%;
+  padding: .12em .5em;
+  background: linear-gradient(180deg, rgba(232,66,86,.55), rgba(160,24,40,.6));
+  backdrop-filter: blur(1px);
+  box-shadow: 0 0 0 1.5px rgba(240,196,92,.85), 0 3px 8px rgba(0,0,0,.35);
+  text-shadow: 0 0 4px #000, 0 2px 0 rgba(0,0,0,.7), 0 0 10px rgba(125,18,32,.9);
+}
+.day.filled .rewards { align-content: start; padding-top: 6px; }
+.day.filled .rewards,
+.day.filled .reward-note { filter: grayscale(.4); opacity: .85; }
+.day.filled .day-name {
+  top: 74%;
+  rotate: -8deg;
+  width: 118%;
+  font-size: clamp(11px, calc(var(--fs, 16px) * 1.05), 19px);
+}
+/* 25 : mot un peu plus petit, centré dans la zone sous le numéro */
+.day.surprise-day .surprise {
+  padding-top: calc(var(--num, 24px) * .95 + 6px);
+  justify-content: center;
+  gap: 0;
+}
+.day.surprise-day .sp-word { font-size: min(20cqh, 12cqw); }
+
+/* =====================================================================
+   Lot du jour au centre de la grille de tirage
+   ===================================================================== */
+.prize {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 10px 10px;
+  border-radius: 16px;
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(240,196,92,.22), transparent 65%),
+    linear-gradient(180deg, rgba(40,62,140,.95), rgba(14,24,70,.97));
+  box-shadow: 0 0 0 4px rgba(240,196,92,.15), 0 0 30px rgba(240,196,92,.35), 0 10px 24px rgba(0,0,0,.45);
+  overflow: hidden;
+  animation: prizeGlow 2.4s ease-in-out infinite alternate;
+}
+@keyframes prizeGlow {
+  from { box-shadow: 0 0 0 4px rgba(240,196,92,.12), 0 0 18px rgba(240,196,92,.25), 0 10px 24px rgba(0,0,0,.45); }
+  to   { box-shadow: 0 0 0 4px rgba(240,196,92,.25), 0 0 38px rgba(240,196,92,.55), 0 10px 24px rgba(0,0,0,.45); }
+}
+.prize-title {
+  flex: none;
+  margin-top: -8px;
+  padding: 3px 16px 4px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #fff3c4, var(--gold) 60%, var(--gold-deep));
+  color: var(--red-deep);
+  font: 900 clamp(12px, calc(var(--fs, 16px) * 1.1), 20px) "Cinzel", serif;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+.prize .rewards {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  justify-items: center;
+  gap: 4px 10px;
+  padding: 6px 4px;
+}
+.prize .reward img { filter: drop-shadow(0 3px 6px rgba(0,0,0,.55)); }
+.prize .reward .qty { font-size: max(10px, calc(var(--rw, 40px) * .26)); }
+.prize .reward-note { flex: none; font-size: clamp(10px, calc(var(--fs, 16px) * .85), 15px); }
+
+/* Lot du 25 : version funky */
+.prize.prize-surprise { container-type: size; padding: 0; background: radial-gradient(ellipse at 50% 55%, #3b1d6e, #0a0626); }
+.prize.prize-surprise .prize-title { margin-top: 0; position: relative; z-index: 2; }
+.prize.prize-surprise .rewards { position: absolute; inset: 0; display: block; padding: 0; }
+.prize.prize-surprise .surprise { padding-top: 14cqh; }
+.prize.prize-surprise .sp-rays { width: 160cqw; }
+.prize.prize-surprise .sp-word { font-size: min(26cqh, 13cqw); }
+.prize.prize-surprise .sp-spark { font-size: 10cqh; }
+
+@media (prefers-reduced-motion: reduce) { .prize { animation: none; } }
+
+/* =====================================================================
+   Fenêtre du gagnant : plus large, carte copiable, objets en texte
+   ===================================================================== */
+.winner-dialog {
+  width: min(94vw, 620px);
+  max-width: min(94vw, 620px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.winner-card {
+  position: relative;
+  padding: 44px 32px 18px;
+  border: 3px solid var(--gold);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff6dc, #ecd29a);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 60px rgba(240,196,92,.6);
+  text-align: center;
+  color: var(--ink);
+}
+.winner-card .ribbon { top: 14px; }
+.winner-card.capturing { box-shadow: none; }
+.winner-card .dialog-emblem { width: 84px; height: 84px; }
+.winner-card .winner-name { margin: 4px 0 14px; font-size: clamp(2rem, 7vw, 3rem); }
+.card-sign { margin: 12px 0 0; font: 700 .8rem "Cinzel", serif; color: var(--gold-deep); letter-spacing: .08em; }
+
+.reward-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 14px;
+  max-width: 540px;
+  text-align: left;
+}
+.reward-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(168,116,31,.35);
+}
+.reward-list li img { width: 40px; height: 40px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.rl-name { flex: 1; font: 700 .95rem "Nunito", sans-serif; line-height: 1.2; }
+.rl-qty {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font: 800 .85rem "Nunito", sans-serif;
+}
+.reward-list li:only-child { grid-column: 1 / -1; justify-self: center; min-width: 240px; }
+.reward-list-surprise { grid-column: 1 / -1; justify-content: center; background: radial-gradient(ellipse, #3b1d6e, #160b3a) !important; height: 110px; container-type: size; overflow: hidden; }
+.reward-list-surprise .surprise { width: 100%; height: 100%; }
+.reward-list-surprise .sp-word { font-size: 34px; }
+.dialog-rewards { margin: 0; }
+.dialog-rewards .reward-note { margin-top: 8px; color: var(--ink); font-size: .9rem; }
+
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.dialog-actions form { margin: 0; }
+.copy-status { margin: 10px 0 0; text-align: center; color: #fff; font-weight: 800; text-shadow: 0 1px 3px #000; min-height: 1.2em; }
+
+/* =====================================================================
+   Fenêtre du gagnant — version Noël
+   ===================================================================== */
+.winner-card {
+  --cane: repeating-linear-gradient(45deg, #fff 0 12px, #d4243a 12px 24px);
+  padding: 58px 36px 22px;
+  border: 10px solid transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,215,94,.25), transparent 55%) padding-box,
+    radial-gradient(ellipse at 50% 40%, #c8283a 0%, #8e1224 55%, #560813 100%) padding-box,
+    var(--cane) border-box;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.65), 0 0 50px rgba(255,80,90,.45);
+}
+/* neige posée sur le haut */
+.card-snow {
+  position: absolute;
+  top: -2px; left: -2px; right: -2px;
+  height: 34px;
+  background:
+    radial-gradient(circle at 18px 4px, #fff 16px, transparent 17px) 0 0 / 44px 34px repeat-x,
+    linear-gradient(#fff, #fff) 0 0 / 100% 10px no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.25));
+  z-index: 1;
+}
+/* flocons qui tombent dans la carte */
+.card-flakes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 1.6px, transparent 2.4px),
+    radial-gradient(circle, rgba(255,255,255,.6) 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.75) 2px, transparent 3px);
+  background-size: 90px 90px, 60px 70px, 130px 120px;
+  background-position: 10px 0, 40px 20px, 70px 50px;
+  animation: cardSnow 9s linear infinite;
+  opacity: .7;
+}
+@keyframes cardSnow { to { background-position: 10px 90px, 40px 160px, 70px 290px; } }
+/* houx dans les coins du haut */
+.holly {
+  position: absolute;
+  top: 26px;
+  width: 64px; height: 44px;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 32px 22px, #ff3b4f 6px, #a3001a 7px, transparent 8px),
+    radial-gradient(circle at 24px 28px, #ff3b4f 6px, #a3001a 7px, transparent 8px),
+    radial-gradient(circle at 40px 28px, #ff3b4f 6px, #a3001a 7px, transparent 8px),
+    radial-gradient(ellipse 22px 10px at 14px 16px, #1f8a4c 90%, transparent 100%),
+    radial-gradient(ellipse 22px 10px at 50px 16px, #1f8a4c 90%, transparent 100%);
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.35));
+}
+.holly-l { left: 14px; rotate: -12deg; }
+.holly-r { right: 14px; rotate: 12deg; scale: -1 1; }
+
+.winner-card > :not(.card-snow):not(.card-flakes):not(.holly):not(.ribbon) { position: relative; z-index: 2; }
+.winner-card .ribbon {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  translate: -50% 0;
+  transform: none;
+  background: linear-gradient(180deg, #2fa866, #1f7a4a 60%, #0f4a2b);
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 10px rgba(0,0,0,.4);
+  font-size: 1.05rem;
+  z-index: 3;
+}
+.winner-card .dialog-emblem { margin-top: 30px; width: 92px; height: 92px; filter: drop-shadow(0 0 14px rgba(255,215,94,.7)); }
+.winner-card .dialog-day { color: #ffe9a8; text-shadow: 0 2px 4px rgba(0,0,0,.5); letter-spacing: .14em; }
+.winner-card .winner-name {
+  color: #ffd75e;
+  background: linear-gradient(180deg, #fff6c9, #f0c45c 55%, #c8902a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 #4a0610) drop-shadow(0 0 16px rgba(255,215,94,.55));
+}
+.winner-card .reward-list li {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(240,196,92,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+}
+.winner-card .rl-name { color: #fff; }
+.winner-card .rl-qty { background: var(--gold); color: var(--red-deep); }
+.winner-card .reward-list li img { filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+.winner-card .dialog-rewards .reward-note { color: #ffe9a8; }
+.winner-card .dialog-test { color: #9dffbf; }
+.winner-card .card-sign { color: #ffe9a8; opacity: .85; }
+.winner-card .card-sign::before { content: "✦ "; } .winner-card .card-sign::after { content: " ✦"; }
+
+.dialog-actions .btn:not(.btn-primary) { background: linear-gradient(180deg, #2fa866, #1f7a4a 60%, #0f4a2b); color: #fff; border-color: #0f4a2b; box-shadow: 0 3px 0 #0f4a2b; }
+@media (prefers-reduced-motion: reduce) { .card-flakes { animation: none; } }
+.winner-card > .ribbon.ribbon { position: absolute; width: auto; white-space: nowrap; padding: 6px 26px; }
+/* ruban doré avec la date, plus de vert */
+.winner-card > .ribbon.ribbon {
+  background: linear-gradient(180deg, #fff3c4, var(--gold) 60%, var(--gold-deep));
+  color: var(--red-deep);
+  border: 2px solid var(--red-deep);
+  font: 900 1.2rem "Cinzel", serif;
+  text-transform: none;
+}
+.winner-card .winner-name { margin-top: 10px; }
+.dialog-actions .btn:not(.btn-primary) {
+  background: linear-gradient(180deg, #fff3d2, #e6c886);
+  color: var(--ink);
+  border-color: var(--gold-deep);
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+.winner-card .dialog-test { color: #ffe9a8; }
