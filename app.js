@@ -671,11 +671,13 @@
 
   // ===== Son (WebAudio) ==================================================
   let audioCtx = null;
+  let recAudio = null; // destination audio de l'enregistrement vidéo en cours
+  let recKeepAlive = null; // signal silencieux qui garde la piste audio continue
   function ctx() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      audioCtx = new AC();
+      audioCtx = new AC({ latencyHint: "playback" });
     }
     return audioCtx;
   }
@@ -692,6 +694,7 @@
     g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(ac.destination);
+    if (recAudio) g.connect(recAudio); // son envoyé aussi dans la vidéo
     o.start(t);
     o.stop(t + dur + 0.02);
   }
@@ -766,6 +769,93 @@
   }
 
   drawBtn.addEventListener("click", draw);
+
+  // ===== Enregistrement vidéo du tirage =================================
+  // Le navigateur demande de partager l'onglet (obligatoire), puis le tirage
+  // se lance tout seul, est filmé avec les sons de l'appli, et la vidéo
+  // se télécharge quelques secondes après l'apparition du gagnant.
+  const recBtn = $("recBtn");
+  let recording = false;
+
+  function pickMime() {
+    // WebM/VP9 d'abord : le MP4 de Chrome utilise un profil H.264 de base limité
+    // aux petites résolutions, ce qui donne une vidéo corrompue en plein écran.
+    const types = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4;codecs=avc1.640033,mp4a.40.2"];
+    return types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+  }
+
+  async function recordDraw() {
+    if (recording || drawing) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder) {
+      alert("L'enregistrement vidéo n'est pas disponible dans ce navigateur. Utilise Chrome ou Edge sur ordinateur.");
+      return;
+    }
+    const day = drawDay();
+    if (eligibleIndexes().length === 0 || (state.recordDraws && !day)) return;
+
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: 30, displaySurface: "browser", width: { max: 1920 }, height: { max: 1080 } },
+        audio: false,
+        preferCurrentTab: true,
+        selfBrowserSurface: "include",
+        surfaceSwitching: "exclude",
+      });
+    } catch {
+      return; // partage refusé
+    }
+
+    recording = true;
+    document.body.classList.add("recording");
+    recBtn.disabled = true;
+
+    // sons de l'appli → piste audio de la vidéo
+    const ac = ctx();
+    if (ac) {
+      if (ac.state === "suspended") await ac.resume();
+      recAudio = ac.createMediaStreamDestination();
+      recKeepAlive = ac.createConstantSource();
+      const mute = ac.createGain();
+      mute.gain.value = 0.00001;
+      recKeepAlive.connect(mute).connect(recAudio);
+      recKeepAlive.start();
+    }
+    const tracks = [...stream.getVideoTracks(), ...(recAudio ? recAudio.stream.getAudioTracks() : [])];
+    const mime = pickMime();
+    const rec = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime, videoBitsPerSecond: 6_000_000, audioBitsPerSecond: 160_000 } : undefined);
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    const stopped = new Promise((res) => { rec.onstop = res; });
+    const finish = () => { if (rec.state !== "inactive") rec.stop(); };
+    stream.getVideoTracks()[0].addEventListener("ended", finish); // partage arrêté à la main
+
+    rec.start(1000);
+    await sleep(700); // laisse disparaître la bannière de partage
+    await draw();
+    await sleep(3500); // garde la fenêtre du gagnant à l'écran
+    finish();
+    await stopped;
+
+    stream.getTracks().forEach((t) => t.stop());
+    if (recKeepAlive) { recKeepAlive.stop(); recKeepAlive = null; }
+    recAudio = null;
+    recording = false;
+    document.body.classList.remove("recording");
+    recBtn.disabled = false;
+
+    const type = rec.mimeType || mime || "video/webm";
+    const ext = type.includes("mp4") ? "mp4" : "webm";
+    const blob = new Blob(chunks, { type });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = state.recordDraws && day ? `tirage-askari-${day}-decembre.${ext}` : `tirage-askari-essai.${ext}`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  recBtn.addEventListener("click", recordDraw);
   copyImgBtn.addEventListener("click", copyCardImage);
   dialog.addEventListener("close", render);
 
