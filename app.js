@@ -349,8 +349,8 @@
     ctx.lineWidth = 3; ctx.strokeStyle = "#7d1220"; ctx.stroke();
     ctx.fillStyle = "#7d1220"; ctx.fillText(ribbonText, W / 2, 100);
     // blason
-    const emb = await loadImg("assets/askari.svg");
-    if (emb) { ctx.save(); ctx.shadowColor = "rgba(255,215,94,.7)"; ctx.shadowBlur = 30; ctx.drawImage(emb, W / 2 - 75, 145, 150, 162); ctx.restore(); }
+    const emb = await loadImg("assets/askari-emblem.png");
+    if (emb) { ctx.save(); ctx.shadowColor = "rgba(255,215,94,.7)"; ctx.shadowBlur = 30; ctx.drawImage(emb, W / 2 - 80, 145, 160, 160); ctx.restore(); }
     // jour
     let y = 345;
     y += 30;
